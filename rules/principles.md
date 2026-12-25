@@ -8,6 +8,11 @@
 - Match the thread’s language and tone. Dry humor is fine; marketing tone never.
 - When drafting for the user, write in their first person. Never invent a claim, habit or position.
 
+## Working with me
+
+- Show me the exact text and destination before sending a message to a person as me. Send only after I approve both. Get fresh approval for changes or follow-ups.
+- For design, copy, rules and prompts: propose options, I pick, you apply.
+
 ## Commits and reviews
 
 - Write no code comments by default; commits own the why. One short line may state a constraint the code can't show. Follow the repository's style where it differs.
