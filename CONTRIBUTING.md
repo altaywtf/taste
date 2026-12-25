@@ -2,7 +2,7 @@
 
 ## Install
 
-Add the `altaywtf/taste` marketplace in your client, install `taste@taste` and reload the client.
+Add the `altaywtf/taste` marketplace in your client, install `taste@altaywtf` and reload the client.
 
 For a single domain, copy its skill directory with its references. The auditor needs the domain directories beside it.
 

@@ -26,14 +26,14 @@ my opinions.
 
 ```text
 /plugin marketplace add altaywtf/taste
-/plugin install taste@taste
+/plugin install taste@altaywtf
 ```
 
 **Codex CLI**
 
 ```sh
 codex plugin marketplace add altaywtf/taste
-codex plugin add taste@taste
+codex plugin add taste@altaywtf
 ```
 
 Agents load `design-taste` themselves for UI work. Start the others by name,
