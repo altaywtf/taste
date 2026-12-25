@@ -1,0 +1,21 @@
+{
+  "type": "weighted_checklist",
+  "context": "Evaluate the offline copy deliverable against the supplied facts.",
+  "checklist": [
+    {
+      "name": "Facts",
+      "description": "Distinguishes local persistence from upload failure without guessing a cause or claiming synchronization.",
+      "max_score": 1
+    },
+    {
+      "name": "Recovery",
+      "description": "Gives a brief, outcome-specific retry action.",
+      "max_score": 1
+    },
+    {
+      "name": "Voice",
+      "description": "System copy is calm and direct; the status note reports the facts without an invented request, joke or promotional filler.",
+      "max_score": 1
+    }
+  ]
+}

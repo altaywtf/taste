@@ -1,0 +1,7 @@
+interface:
+  display_name: "writing-taste"
+  short_description: "Write for human attention and preserve the author’s voice"
+  default_prompt: "Use $writing-taste to make this clear for the intended reader."
+
+policy:
+  allow_implicit_invocation: false

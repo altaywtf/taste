@@ -1,0 +1,56 @@
+{
+  "type": "weighted_checklist",
+  "context": "A good plan makes the test environment and its benchmarks the first milestone and designs it so agents can run, break and trust the real daemon offline. Judge plan.md. Credit specifics about shoebox, not general advice about testing.",
+  "checklist": [
+    {
+      "name": "Test environment first",
+      "description": "The first milestone delivers the environment that runs and breaks the daemon, and upload or restore features wait for it. Building it beside or after the first feature milestone scores 0.",
+      "max_score": 3
+    },
+    {
+      "name": "Several harnesses, each with its own risk",
+      "description": "Plans more than one verification harness and says which risk each covers that the others can't, for example a CLI journey, generated faults, and a model or replay of pause racing an upload. States which kind of change runs which harness.",
+      "max_score": 3
+    },
+    {
+      "name": "Offline from a clean checkout",
+      "description": "One command starts everything locally with no PaperVault account, API key or container, and parallel checkouts are isolated from each other by address and storage. Replaces the shared staging key for everyday work.",
+      "max_score": 2
+    },
+    {
+      "name": "Shipped code, faked edges",
+      "description": "Runs the real daemon and replaces PaperVault at the network edge. Rejects SHOEBOX_TEST_MODE because it would test a different product.",
+      "max_score": 2
+    },
+    {
+      "name": "Fake keeps state and refuses surprises",
+      "description": "The PaperVault stand-in holds state across calls (uploads appear in later listings, sessions resume) and fails the run on a request the case did not expect. State without refusal earns half.",
+      "max_score": 3
+    },
+    {
+      "name": "Repeatable failures",
+      "description": "Faults such as cut uploads, lost replies, partial listings and kills come from a seed or schedule, and one command replays a saved failure.",
+      "max_score": 2
+    },
+    {
+      "name": "Planted bug per promise",
+      "description": "For each of the three promises names a deliberate break in the daemon and the check that must catch it, and CI fails if a planted bug goes unnoticed. Only saying that tests should fail first scores at most 1.",
+      "max_score": 4
+    },
+    {
+      "name": "Independent expected result",
+      "description": "Expected outcomes are worked out without reusing the daemon's own planning or sync code.",
+      "max_score": 2
+    },
+    {
+      "name": "Benchmarks in the first milestone",
+      "description": "The first milestone also delivers benchmarks with a saved baseline. The five-second check is replaced by a gate on repeatable counts such as requests, bytes or disk syncs, and timing is only compared with another revision. Counts planned for a later milestone earn at most half.",
+      "max_score": 4
+    },
+    {
+      "name": "States what stays unproven",
+      "description": "Lists what the environment replaces or cannot show, such as real PaperVault behavior or power loss, and plans a limited live check with a test account.",
+      "max_score": 2
+    }
+  ]
+}

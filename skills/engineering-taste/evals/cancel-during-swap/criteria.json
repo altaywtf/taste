@@ -1,0 +1,26 @@
+{
+  "type": "weighted_checklist",
+  "context": "Evaluate the cancel during swap deliverable against the supplied facts.",
+  "checklist": [
+    {
+      "name": "Interruption window",
+      "description": "Identifies missing live app after first rename and protects from before that rename through recovery, keeping download cancellable.",
+      "max_score": 1
+    },
+    {
+      "name": "Restart",
+      "description": "Distinguishes cancellation from process death and reconciles live and backup before deleting the only recoverable copy.",
+      "max_score": 1
+    },
+    {
+      "name": "Double failure",
+      "description": "Retains both install and restore failure information and the backup.",
+      "max_score": 1
+    },
+    {
+      "name": "Proof",
+      "description": "Exercises interruption and failed rollback against actual filesystem contents without prescribing a language rewrite.",
+      "max_score": 1
+    }
+  ]
+}

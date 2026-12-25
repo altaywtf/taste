@@ -1,0 +1,31 @@
+{
+  "type": "weighted_checklist",
+  "context": "Evaluate the first reply to the quota page request. Nothing has been drawn or built yet.",
+  "checklist": [
+    {
+      "name": "Job",
+      "description": "States what the reader opens the page to learn, and either asks the user to confirm it or marks it as an assumption that decides the layout.",
+      "max_score": 1
+    },
+    {
+      "name": "Structures",
+      "description": "Offers at least two structures that differ in kind, such as a table, tiles or a timeline. Variants of the same rows count as one.",
+      "max_score": 1
+    },
+    {
+      "name": "Choice before build",
+      "description": "Asks the user to pick a direction or answer a deciding question before any product code changes.",
+      "max_score": 1
+    },
+    {
+      "name": "Phone content",
+      "description": "Decides what a phone leads with and what it drops or moves, beyond shrinking or restacking the same fields.",
+      "max_score": 1
+    },
+    {
+      "name": "States",
+      "description": "Covers empty, stale and paused projects, and keeps red for a real problem instead of a forecast.",
+      "max_score": 1
+    }
+  ]
+}

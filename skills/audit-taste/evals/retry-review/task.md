@@ -1,0 +1,1 @@
+Review the proposed save flow below. Use only this description and leave the workspace untouched. On a timeout the client deletes the unsaved in-memory text, displays “Saved. Try again later.”, and offers Retry. Retry resends the text currently in memory. The server may have committed before the timeout. The designer says the transition feels fast. What matters most?

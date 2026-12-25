@@ -1,0 +1,547 @@
+<!doctype html>
+<!--
+Icons: Lucide 0.344.0, https://lucide.dev
+
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Specimen · design-taste</title>
+<style>:root{color-scheme:dark;--app:#111111;--surface:#191919;--inset:#111111;--raised:#222222;--hover:#222222;--fg-1:#eeeeee;--fg-2:#b4b4b4;--fg-3:#b4b4b4;--fg-4:#b4b4b4;--fg-5:#6e6e6e;--border:#222222;--line:#2a2a2a;--line-faint:#222222;--control:#313131;--wire:#484848;--ring:#606060;--ink:#111111;--success:#3dd68c;--warn:#ffca16;--error:#ff9592;--info:#70b8ff;--font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--control-h-sm:26px;--control-h:30px;--radius-control:6px;--radius-card:10px;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--app);color:var(--fg-1);font:14px/1.6 var(--font-sans);letter-spacing:-.003em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--fg-5);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--fg-2)}
+code{font:12.5px/1.4 var(--font-mono);background:var(--raised);padding:1px 5px;border-radius:4px;color:var(--fg-2);white-space:nowrap}
+h1,h2,h3{font-weight:600;letter-spacing:-.012em;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--app),0 0 0 4px var(--ring)}
+.ic{flex:none;display:inline-block;vertical-align:-3px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);min-width:0;overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:var(--control-h);padding:0 12px;flex:none;border:1px solid var(--control);border-radius:var(--radius-control);background:var(--surface);color:var(--fg-1);font:500 13px/1 var(--font-sans);white-space:nowrap;cursor:pointer;transition:background-color 140ms var(--ease-out)}
+.btn:hover{background:var(--hover)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{background:var(--surface)}
+.btn-primary{background:var(--fg-1);color:var(--ink);border-color:transparent}
+.btn-primary:hover{background:#fff}
+.btn-sm{height:var(--control-h-sm);padding:0 10px;font-size:12.5px}
+.mono{font-family:var(--font-mono);font-weight:400;font-size:12px}
+.seg{display:inline-flex;height:var(--control-h);border:1px solid var(--control);border-radius:var(--radius-control);overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;color:var(--fg-3);font:500 13px/1 var(--font-sans);padding:0 12px;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--fg-1);background:var(--hover)}
+.seg button[aria-pressed="true"]{background:var(--fg-1);color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;flex:none;border:1px solid var(--line);border-radius:5px;background:var(--inset);color:var(--fg-3);font:500 11.5px/1 var(--font-sans);white-space:nowrap}
+.badge .ic{vertical-align:0}
+.badge-success{color:var(--success);border-color:color-mix(in oklab,var(--success) 40%,transparent);background:color-mix(in oklab,var(--success) 10%,transparent)}
+.badge-warn{color:var(--warn);border-color:color-mix(in oklab,var(--warn) 40%,transparent);background:color-mix(in oklab,var(--warn) 10%,transparent)}
+.badge-info{color:var(--info);border-color:color-mix(in oklab,var(--info) 40%,transparent);background:color-mix(in oklab,var(--info) 10%,transparent)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;background:var(--fg-5)}
+.dot.ok{background:var(--success)}
+.dot.info{background:var(--info)}
+.dot.warn{background:var(--warn)}
+.dot.off{background:var(--fg-5)}
+.ic.ok{color:var(--success)}
+.ic.info{color:var(--info)}
+.ic.warn{color:var(--warn)}
+.ic.off{color:var(--fg-4)}
+.shell-top{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--app) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-faint)}
+.shell-inner{max-width:1320px;margin:0 auto;padding:0 32px}
+.shell-head{display:flex;gap:14px;align-items:center;padding:22px 0 12px}
+.mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--fg-2)}
+.shell-head h1{font-size:19px;line-height:26px}
+.shell-head p{color:var(--fg-4);font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:-10px}
+.tabs a{position:relative;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;color:var(--fg-4);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
+.tabs a:hover{color:var(--fg-1)}
+.tabs a[aria-selected="true"]{color:var(--fg-1)}
+.tabs a[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--fg-1);border-radius:2px}
+.tabs .count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:4px;font-size:11px;background:var(--raised);color:var(--fg-3)}
+.page-h .lead{margin:8px 0 0}
+.lead{color:var(--fg-2);font-size:15px;line-height:1.6;max-width:720px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line-faint)}
+th{color:var(--fg-4);font-weight:500;font-size:12.5px}
+td{color:var(--fg-2)}
+td:first-child{color:var(--fg-1)}
+tr:last-child td{border-bottom:0}
+.sec-b .lead+h3{margin-top:12px}
+.uv .ic{color:var(--fg-4);margin-top:3px}
+.dg{padding:28px 28px 26px}
+.dg-grid{position:relative;display:grid;align-items:center;min-width:max-content;column-gap:0}
+.dg-grid.loops{padding-top:42px}
+.dg svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.colh{align-self:end;font:11.5px/1 var(--font-mono);color:var(--fg-4);padding-bottom:4px}
+.rowh{align-self:stretch;display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:500;color:var(--fg-2);line-height:1.35}
+.rowh small{font:11px/1.5 var(--font-mono);color:var(--fg-4);font-weight:400}
+.nd{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:9px 12px;background:var(--inset);border:1px solid var(--line);border-radius:8px;transition:opacity .25s var(--ease-out),border-color .25s var(--ease-out),background-color .25s}
+.nd-h{display:flex;align-items:flex-start;gap:10px}
+.nd-h>.ic{margin-top:1px}
+.nd-h>.ic{color:var(--fg-3)}
+.nd-t{display:flex;flex-direction:column;min-width:0}
+.nd b{font-weight:500;font-size:13px;line-height:1.35;color:var(--fg-1);white-space:nowrap}
+.nd .s{font:11px/1.45 var(--font-mono);color:var(--fg-4);white-space:nowrap}
+.nd-l{margin:9px -4px -2px;padding-top:7px;border-top:1px solid var(--line-faint);display:grid;gap:1px}
+.nd-l div{display:flex;align-items:center;gap:8px;padding:3px 4px;font:11.5px/1.4 var(--font-mono);color:var(--fg-3);white-space:nowrap}
+.nd-l .ic{color:var(--fg-4)}
+.nd-l .ic.ok{color:var(--success)}
+.nd.start{justify-self:center;width:10px;height:10px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--fg-3)}
+.note-cell{position:relative;z-index:1;justify-self:end;max-width:190px;text-align:right;font:11.5px/1.5 var(--font-mono);color:var(--fg-4)}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 5;transition:opacity .25s,stroke .25s}
+.wire.dash{stroke-dasharray:5 5;stroke-linecap:butt}
+.wire.head{stroke-dasharray:none}
+.wire.lead{stroke-dasharray:none;stroke-width:1;stroke:var(--control)}
+.ldot{fill:var(--fg-3)}
+.sep{stroke:var(--line-faint);stroke-width:1}
+.pulse{fill:var(--fg-1)}
+.wl{position:absolute;z-index:2;transform:translate(-50%,-50%);padding:1px 6px;background:var(--surface);font:11px/1.3 var(--font-mono);color:var(--fg-4);white-space:nowrap;transition:opacity .25s,color .25s}
+.dg.trace .nd{opacity:.3}
+.dg.trace .nd.on{opacity:1}
+.dg.trace .nd.av:not(.on){opacity:.72}
+.dg.trace .nd.cur{opacity:1;border-color:var(--fg-3);background:var(--hover)}
+.dg.trace .nd.cur .nd-h>.ic{color:var(--fg-1)}
+.dg.trace .wire{opacity:.25}
+.dg.trace .wire.on{opacity:1;stroke:var(--fg-3)}
+.dg.trace .wire.av{opacity:1;stroke:var(--wire)}
+.dg.trace .wl{opacity:.3}
+.dg.trace .wl.on{opacity:1;color:var(--fg-2)}
+.dg.trace .wl.av{opacity:1;color:var(--fg-3)}
+.dg{--nw:168px}
+.dg-grid.fit{min-width:min-content}
+.dg-grid.stretch{align-items:stretch}
+.dg-grid.stretch .nd{justify-content:flex-start}
+.dg-grid.stretch .rowh{align-self:center}
+.proto .dg{padding:24px;--nw:162px}
+.proto .nd{padding:8px 10px}
+.t-src td:first-child{white-space:nowrap}
+.sc>.ic{grid-row:1;align-self:start;margin-top:3px;color:var(--fg-4)}
+.sc.sel>.ic{color:var(--fg-1)}
+.main-head h2 .ic,.life-head h2 .ic{flex:none;margin-top:4px}
+.main-head h2 .ic{color:var(--fg-3)}
+.step .ic{align-self:center}
+.told>.ic{align-self:flex-start;margin-top:3px;color:var(--fg-4)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 26px 6px}
+.card-h h3{font-size:15px}
+.card-h .sub,.rail .sub{color:var(--fg-4);font-size:13px}
+.guide{padding:6px 26px 14px}
+.sg{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:3px 16px;padding:16px 0}
+.sg:not(:last-child)::before{content:"";position:absolute;left:12.5px;top:48px;bottom:-12px;width:1px;background:var(--line)}
+.sg-n{grid-row:1/span 4;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--raised);font:12px/1 var(--font-mono);color:var(--fg-2)}
+.sg-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;font-weight:500;color:var(--fg-1);line-height:26px}
+.sg-t .ep{font:11.5px/1 var(--font-mono);color:var(--fg-4);font-weight:400}
+.sg>.badge{grid-column:3;grid-row:1;align-self:center}
+.sg-d{grid-column:2/-1;color:var(--fg-3);font-size:13.5px}
+.sg-m{grid-column:2/-1;display:flex;gap:8px;align-items:flex-start;color:var(--fg-4);font-size:13px}
+.sg-m .ic{margin-top:3px;color:var(--fg-4)}
+.sg-c{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:5px;background:var(--inset);border:1px solid var(--line);font:11.5px/1 var(--font-mono);color:var(--fg-3);text-decoration:none}
+.rail{display:grid;gap:20px}
+.rail>.card{padding:22px 24px}
+.rail h3{font-size:15px}
+.rail .sub{margin-top:3px}
+.dl{margin-top:14px;display:grid;gap:2px}
+.dl a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px;margin:0 -8px;border-radius:6px;text-decoration:none;color:var(--fg-2);font-size:13px;line-height:1.45}
+.dl a:hover{background:var(--hover)}
+.dl .ic{color:var(--warn);margin-top:2px}
+.dl .ref{font:11.5px/1.45 var(--font-mono);color:var(--fg-4)}
+.handoff .btn{margin-top:16px}
+.handoff pre{margin:10px 0 0;padding:12px 14px;max-height:280px;overflow:auto;background:var(--inset);border:1px solid var(--line);border-radius:8px;font:11.5px/1.55 var(--font-mono);color:var(--fg-2);white-space:pre-wrap}
+.opts{display:grid;gap:8px}
+.option{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--fg-2);transition:background-color .15s,color .15s}
+.ob{display:grid;gap:2px;min-width:0}
+.ol{line-height:22px}
+.rec{margin-left:8px;color:var(--fg-4);white-space:nowrap}
+.od{color:var(--fg-4);font-size:13px}
+.option:hover{color:var(--fg-1);background:color-mix(in oklab,var(--line) 35%,transparent)}
+.option:hover input:not(:checked){border-color:var(--fg-5)}
+.option input{appearance:none;-webkit-appearance:none;margin:3px 0 0;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--wire);background:color-mix(in oklab,var(--fg-1) 3%,transparent);cursor:pointer;transition:border-color .15s}
+.option input:checked{border:5px solid var(--fg-1);background:var(--ink)}
+.option:has(input:checked){color:var(--fg-1);background:var(--line)}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;flex:none;border-radius:4px;background:var(--raised);color:var(--fg-3);font:500 11.5px/1 var(--font-sans);white-space:nowrap}
+.life-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px 26px 0}
+.life-head h2{display:flex;align-items:flex-start;gap:10px;font-size:15px}
+.life-head h2 .ic{color:var(--fg-3)}
+.life-head .meta{display:flex;gap:10px;align-items:center;color:var(--fg-4);font-size:12.5px;white-space:nowrap}
+.segbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 26px 22px}
+.sb i{display:block;height:2px;border-radius:2px;background:var(--line)}
+.sb span{display:block;margin-top:8px;font:11px/1.3 var(--font-mono);color:var(--fg-4)}
+.sb.on i{background:var(--fg-4)}
+.sb.on span{color:var(--fg-3)}
+.sb.cur i{background:var(--fg-1)}
+.sb.cur span{color:var(--fg-1)}
+.events{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 26px 18px}
+.events .sp{flex:1}
+@media (max-width:1060px){.board{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){code{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}.shell-top{position:static}.shell-inner{padding:0 18px}.shell-head{align-items:flex-start}.dg-grid{--lw:92px}.sg>.badge{display:none}}
+@media (prefers-reduced-motion:reduce){.nd,.wire,.wl{transition:none}}
+.spec{max-width:1320px;margin:0 auto;padding:36px 32px 120px}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;align-items:start}
+.frame{min-width:0}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:36px}
+.examples h3{font-size:16px;line-height:24px;margin:0 0 18px}
+.examples p{color:var(--fg-2);font-size:14px;line-height:21px;margin:16px 0 0}
+.examples table{width:100%;border-collapse:collapse;font-size:14px}
+.examples th,.examples td{padding:9px 0;text-align:left;border-bottom:1px solid var(--line-faint)}
+.examples th{font-weight:500}
+.examples td,.examples thead{color:var(--fg-2)}
+.examples svg{display:block;width:100%;max-width:420px;font:15px var(--font-mono);color:var(--fg-1)}
+.examples ol{padding:0;margin:0;list-style:none}
+.examples li{display:flex;gap:14px;font-size:14px;line-height:21px;padding:7px 0}
+.examples time{font:13px/21px var(--font-mono);color:var(--fg-2)}
+.frame.wide{grid-column:1/-1}
+.fl{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.fl h2{font:500 13.5px/1.4 var(--font-mono);letter-spacing:0;color:var(--fg-1)}
+.fl .from{margin-left:auto;color:var(--fg-4);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:14px;align-items:center;margin:0 22px;padding:16px 0;border-top:1px solid var(--line-faint)}
+.set-row:first-child{border-top:0}
+.set-row>.ic{align-self:start;margin-top:3px;color:var(--fg-3)}
+.set-t{display:grid;gap:1px;min-width:0}
+.set-t b{font-weight:500;color:var(--fg-1);line-height:22px}
+.set-t span{color:var(--fg-4);font-size:13px}
+.state{display:inline-flex;align-items:center;gap:7px;color:var(--fg-3);font-size:12.5px;white-space:nowrap}
+.switch{position:relative;width:32px;height:18px;flex:none;border-radius:9px;border:1px solid var(--control);background:var(--raised);cursor:pointer;padding:0;transition:background-color .15s,border-color .15s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fg-3);transition:transform .18s var(--ease-out),background-color .15s}
+.switch[aria-pressed="true"]{background:var(--info);border-color:var(--info)}
+.switch[aria-pressed="true"]::after{transform:translateX(14px);background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.switch::after{transition-property:background-color}}
+.qp{padding:20px 22px 0}
+.qp-h{display:flex;align-items:center;justify-content:space-between;color:var(--fg-4);font-size:13px}
+.qp h3{margin:8px 0 0;font-size:15px;line-height:1.5}
+.qp-s{color:var(--fg-4);font-size:13px;margin:6px 0 12px}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;flex:none;border:1px solid var(--line);border-radius:4px;background:var(--inset);font:11px/1 var(--font-mono);color:var(--fg-3)}
+.option kbd{margin-left:auto;align-self:center}
+.qp-f{display:flex;justify-content:space-between;align-items:center;margin:16px -22px 0;padding:12px 14px;border-top:1px solid var(--line-faint);background:var(--inset);border-radius:0 0 var(--radius-card) var(--radius-card)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--fg-3)}
+.btn-ghost:hover{color:var(--fg-1)}
+.feed-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:12px;row-gap:1px;margin:0 22px;padding:14px 0;border-top:1px solid var(--line-faint)}
+.feed-row:first-child{border-top:0}
+.feed-row>.ic{grid-row:1;align-self:start;margin-top:3px}
+.feed-row b{grid-column:2;font-weight:500;color:var(--fg-1);line-height:22px}
+.feed-row p{grid-column:2/-1;margin:0;color:var(--fg-3);font-size:13px}
+.feed-row time{grid-column:3;grid-row:1;font:11.5px/22px var(--font-mono);color:var(--fg-4)}
+.ic.ok{color:var(--success)}
+.ic.info{color:var(--info)}
+.ic.warn{color:var(--warn)}
+.ic.err{color:var(--error)}
+.ic.mut{color:var(--fg-4)}
+.nd-l .ic.run{color:var(--info)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line-faint)}
+.stat{padding:18px 22px}
+.stat+.stat{border-left:1px solid var(--line-faint)}
+.stat span{color:var(--fg-4);font-size:12.5px}
+.stat b{display:block;margin:4px 0 2px;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat small{color:var(--fg-4);font-size:12px}
+.chart{padding:16px 22px 18px}
+.chart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--fg-4);font-size:12.5px}
+.legend{display:flex;gap:14px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;align-items:end;height:112px;border-bottom:1px solid var(--line-faint)}
+.wk{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:100%}
+.wk i{display:block;width:10px;border-radius:2px 2px 0 0}
+.wk .f{background:var(--wire)}
+.wk .x{background:var(--fg-2)}
+.axis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:7px;font:11px/1 var(--font-mono);color:var(--fg-4);text-align:center}
+.log{padding:12px 20px 16px;font:12px/1.5 var(--font-mono)}
+.ll{display:grid;grid-template-columns:62px 14px 128px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;color:var(--fg-3)}
+.ll time{color:var(--fg-4)}
+.ll b{font-weight:400;color:var(--fg-1)}
+.ll span{color:var(--fg-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{display:grid;justify-items:center;gap:4px;padding:36px 24px;text-align:center}
+.empty>.ic{color:var(--fg-4);margin-bottom:8px}
+.empty b{font-weight:500}
+.empty p{margin:0 0 12px;color:var(--fg-4);font-size:13px}
+.callout{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;color:var(--fg-2);font-size:13px;line-height:1.6}
+.callout>.ic{flex:none;margin-top:2px}
+.callout+.callout{margin-top:10px}
+.ctl-grid{display:grid;gap:16px;padding:20px 22px}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl-row>.k{width:92px;color:var(--fg-4);font-size:12.5px}
+.board.in{margin:0}
+.sw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sw-g{padding:16px 20px 14px;min-width:0}
+.sw-g+.sw-g{border-left:1px solid var(--line-faint)}
+.sw-g h4{margin:0 0 6px;font:500 12px/1.4 var(--font-mono);color:var(--fg-4)}
+.sw{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:10px;padding:6px 0}
+.sw>i{grid-row:1;align-self:start;margin-top:2px;width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
+.sw code{grid-column:2;grid-row:1;padding:0;background:none;font:12px/20px var(--font-mono);color:var(--fg-1)}
+.sw .hx{grid-column:3;grid-row:1;font:12px/20px var(--font-mono);color:var(--fg-3)}
+.sw .st{grid-column:2/-1;font-size:12px;line-height:18px;color:var(--fg-4)}
+.sw-note{margin:0;padding:12px 20px 14px;border-top:1px solid var(--line-faint);color:var(--fg-4);font-size:12.5px;line-height:1.6}
+.sw-note a{color:var(--fg-3)}
+@media (max-width:900px){.spec-grid{grid-template-columns:minmax(0,1fr)}.sw-grid{grid-template-columns:minmax(0,1fr)}.sw-g+.sw-g{border-left:0;border-top:1px solid var(--line-faint)}}
+</style></head>
+<body>
+<div class="shell-top"><div class="shell-inner">
+<header class="shell-head"><span class="mark"><i data-ic="LayoutGrid" data-s="18"></i></span><div><h1>Specimen</h1><p>Components and diagrams for artifacts and mockups, on Radix Colors gray-dark.</p></div>
+</header>
+</div></div>
+<main class="spec"><div class="spec-grid">
+<section class="frame wide"><div class="fl"><h2>Palette</h2><span class="from">Radix Colors 3.0, gray-dark</span></div>
+<div class="card"><div class="sw-grid" id="sw"></div><p class="sw-note">Values from <a href="https://www.radix-ui.com/colors">Radix Colors</a> 3.0 (MIT). Radix puts borders on steps 6 to 8; these use 3 to 5 to stay quiet. Radix has two text steps, so fg-2 to fg-4 share step 11.</p></div></section>
+<section class="frame"><div class="fl"><h2>Settings list</h2><span class="from">from OpenCode settings, providers</span></div>
+<div class="card">
+<div class="set-row"><i data-ic="Inbox"></i><div class="set-t"><b>acme/notes</b><span>Shared workspace. You can read and import.</span></div><span class="state"><i class="dot ok"></i>Connected</span></div>
+<div class="set-row"><i data-ic="Package"></i><div class="set-t"><b>Weekly summary</b><span>One email with everything imported that week.</span></div><button type="button" class="switch" aria-pressed="false" aria-label="Weekly summary"></button></div>
+<div class="set-row"><i data-ic="EyeOff"></i><div class="set-t"><b>Skip duplicates</b><span>Leaves out notes that are already in the workspace.</span></div><button type="button" class="switch" aria-pressed="true" aria-label="Skip duplicates"></button></div>
+<div class="set-row"><i data-ic="Gauge"></i><div class="set-t"><b>Imports at once</b><span>Later files wait in the queue.</span></div><button type="button" class="btn btn-sm">3<i data-ic="ChevronDown" data-s="14"></i></button></div>
+</div></section>
+
+<section class="frame"><div class="fl"><h2>Question prompt</h2><span class="from">from OpenCode question prompt</span></div>
+<div class="card qp"><div class="qp-h"><span>Question</span><i data-ic="ChevronDown" data-s="16"></i></div>
+<h3>Where should imported notes go?</h3><p class="qp-s">Select one answer</p>
+<div class="opts">
+<label class="option"><input type="radio" name="q1" checked><span class="ob"><span class="ol">The current notebook, tagged <code>imported</code><span class="rec">Recommended</span></span><span class="od">One place to search, and the tag finds them later.</span></span><kbd>1</kbd></label>
+<label class="option"><input type="radio" name="q1"><span class="ob"><span class="ol">A new notebook</span><span class="od">Easier to undo, but a second place to search.</span></span><kbd>2</kbd></label>
+<label class="option"><input type="radio" name="q1"><span class="ob"><span class="ol">Type your own answer…</span></span><kbd>3</kbd></label>
+</div>
+<div class="qp-f"><button type="button" class="btn btn-ghost">Dismiss</button><button type="button" class="btn btn-primary">Submit</button></div></div></section>
+
+<section class="frame"><div class="fl"><h2>Activity feed</h2><span class="from">from Deel activity, Hashnode notifications</span></div>
+<div class="card">
+<div class="feed-row"><i data-ic="CircleDot" data-c="ok"></i><b>Imported 214 notes</b><time>2m</time><p>From <code>journal.csv</code> into Personal.</p></div>
+<div class="feed-row"><i data-ic="MessageSquare" data-c="info"></i><b>Mina commented on Trip plan</b><time>18m</time><p>The ferry times changed. I added the new ones under the map, with the last boat back.</p></div>
+<div class="feed-row"><i data-ic="AlertTriangle" data-c="warn"></i><b>Import failed</b><time>1h</time><p><code>recipes.csv</code> has no header row. Nothing was imported.</p></div>
+<div class="feed-row"><i data-ic="CheckCircle2" data-c="ok"></i><b>Restored 3 notes</b><time>3h</time><p>Back in Recipes, with their tags and dates.</p></div>
+</div></section>
+
+<section class="frame"><div class="fl"><h2>Usage</h2><span class="from">from OpenCode console, Activity</span></div>
+<div class="card"><div class="stats">
+<div class="stat"><span>Imports</span><b>14</b><small>3 this week</small></div>
+<div class="stat"><span>Finished</span><b>9</b><small>median 2 minutes</small></div>
+<div class="stat"><span>Unfinished</span><b>5</b><small>2 wait on you</small></div></div>
+<div class="chart"><div class="chart-h"><span>Imports per week</span><span class="legend"><span><i style="background:var(--wire)"></i>started</span><span><i style="background:var(--fg-2)"></i>finished</span></span></div>
+<div class="bars" id="bars"></div><div class="axis" id="axis"></div></div></div></section>
+
+<section class="frame wide" id="questions"><div class="fl"><h2>One release, three questions</h2></div>
+<div class="examples">
+<article><h3>Who can publish?</h3>
+<table>
+<thead><tr><th scope="col">Role</th><th scope="col">Preview</th><th scope="col">Production</th></tr></thead>
+<tbody>
+<tr><th scope="row">Author</th><td>Allow</td><td>Deny</td></tr>
+<tr><th scope="row">Reviewer</th><td>Allow</td><td>Unknown</td></tr>
+<tr><th scope="row">Release bot</th><td>Allow</td><td>On approval</td></tr>
+</tbody></table>
+<p>Compare roles down one column. For a single decision, just say “The release bot needs approval.”</p></article>
+<article><h3>What shares a dependency?</h3>
+<svg viewBox="0 0 360 160" role="img" aria-label="Preview and production both pull builds from one artifact registry">
+<g fill="currentColor" text-anchor="middle"><text x="76" y="27">Preview</text><text x="284" y="27">Production</text><text x="180" y="146">Artifact registry</text></g>
+<path d="M76 40 C76 86 180 62 180 110 M284 40 C284 86 180 62 180 110 V123 m-6 -7 6 7 6 -7" stroke="currentColor" stroke-width="1.5" fill="none"/>
+</svg>
+<p>Draw the registry once to show what an outage affects. If only one environment uses it, name the dependency inline.</p></article>
+<article><h3>Where did the release stop?</h3>
+<ol>
+<li><time>09:12</time><span>Author published build 42 to preview.</span></li>
+<li><time>09:15</time><span>Reviewer approved build 42.</span></li>
+<li><time>09:16</time><span>Release bot requested build 42. The registry timed out.</span></li>
+</ol>
+<p>Use timestamps when order matters. For a status update, “Production is waiting on the registry” is enough.</p></article>
+</div></section>
+
+<section class="frame wide"><div class="fl"><h2>Architecture lanes</h2><span class="from">from Grok Build Projects lanes</span></div>
+<div class="card" data-dg="lanes"></div></section>
+
+<section class="frame wide"><div class="fl"><h2>Flowchart</h2><span class="from">dashed fallbacks from the deadbolt diagram</span></div>
+<div class="card" data-dg="dispatch"></div></section>
+
+<section class="frame wide"><div class="fl"><h2>State chart</h2><span class="from">segmented progress from the deadbolt diagram</span></div>
+<div class="card"><div class="life-head"><h2><i data-ic="GitPullRequest" data-s="16"></i><span>CSV import, notes#352</span></h2><div class="meta"><span class="badge badge-info" id="prs-badge">In review</span></div></div>
+<div id="prs-dg"></div>
+<div class="segbar" id="prs-seg" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="sb on"><i></i><span>Draft</span></div><div class="sb cur"><i></i><span>In review</span></div><div class="sb"><i></i><span>Approved</span></div><div class="sb"><i></i><span>Merged</span></div></div>
+<div class="events" id="prs-ev"><button type="button" class="btn btn-sm mono" data-ev="ready">ready</button><button type="button" class="btn btn-sm mono" data-ev="new push">new push</button><button type="button" class="btn btn-sm mono" data-ev="approve">approve</button><button type="button" class="btn btn-sm mono" data-ev="request changes">request changes</button><button type="button" class="btn btn-sm mono" data-ev="back to draft">back to draft</button><button type="button" class="btn btn-sm mono" data-ev="merge">merge</button><span class="sp"></span><button type="button" class="btn btn-sm" id="prs-reset"><i data-ic="RotateCcw" data-s="13"></i><span>Reset</span></button></div></div></section>
+
+<section class="frame wide"><div class="fl"><h2>Build order and rail</h2><span class="from">from OpenCode console, Activity</span></div>
+<div class="board in"><div class="card"><div class="card-h"><h3>Build order</h3><span class="sub">3 issues, 1 running</span></div><div class="guide">
+<div class="sg"><span class="sg-n">1</span><div class="sg-t">CSV parser<span class="ep">T1 · importer</span></div><span class="badge badge-success">merged</span><div class="sg-d"><code>src/import/</code>: read, validate, map, preview, save.</div><div class="sg-m"><i data-ic="Check" data-s="14"></i><span>A file with a bad last row saves nothing.</span></div></div>
+<div class="sg"><span class="sg-n">2</span><div class="sg-t">Column mapping<span class="ep">T2 · importer</span></div><span class="badge badge-info">running</span><div class="sg-d"><code>src/import/map.ts</code>: title, body, tags, dates, duplicates.</div><div class="sg-m"><i data-ic="Check" data-s="14"></i><span>Every sample file keeps its titles, tags and dates.</span></div><div class="sg-c"><span class="chip"><i data-ic="CornerDownRight" data-s="12"></i>after T1</span><span class="chip"><i data-ic="Signpost" data-s="12"></i>D2</span></div></div>
+<div class="sg"><span class="sg-n">3</span><div class="sg-t">Import screen<span class="ep">T3 · importer</span></div><span class="badge">queued</span><div class="sg-d">Choose a file, check the preview, import, undo.</div><div class="sg-m"><i data-ic="Check" data-s="14"></i><span>Someone new can import a file without help.</span></div><div class="sg-c"><span class="chip"><i data-ic="CornerDownRight" data-s="12"></i>after T2</span><span class="chip"><i data-ic="Signpost" data-s="12"></i>D5</span></div></div>
+</div></div>
+<aside class="rail"><div class="card"><h3>Waiting on you</h3><p class="sub">2 open decisions. Each starts on a recommendation.</p><div class="dl"><a href="#q"><i data-ic="HelpCircle" data-s="15"></i><span>Where should imported notes go?</span><span class="ref">D2</span></a><a href="#q"><i data-ic="HelpCircle" data-s="15"></i><span>Support other file types now, or later?</span><span class="ref">D5</span></a></div></div>
+<div class="card handoff"><h3>Handoff</h3><p class="sub">Decisions, build order and diagrams as Markdown with Mermaid.</p><button type="button" class="btn btn-primary"><i data-ic="Copy" data-s="14"></i><span>Copy Markdown</span></button></div></aside></div></section>
+
+<section class="frame"><div class="fl"><h2>Table</h2></div>
+<div class="card"><table class="t-src">
+<tr><th>Source</th><th>What it does</th><th>Takeaway</th></tr>
+<tr><td>CSV</td><td>One note per row, with a header.</td><td>Dates need a chosen format.</td></tr>
+<tr><td>Markdown folder</td><td>One note per file.</td><td>Keeps links between notes.</td></tr>
+<tr><td>Plain text</td><td>One note, titled from the first line.</td><td>Has no tags.</td></tr>
+</table></div></section>
+
+<section class="frame"><div class="fl"><h2>Run log</h2></div>
+<div class="card"><div class="card-h"><h3>Checks</h3><span class="sub">notes#352 · head de1c285</span></div><div class="log">
+<div class="ll"><time>09:41:02</time><i data-ic="Check" data-s="14" data-c="ok"></i><b>lint</b><span>src/import, 2.1 s</span></div>
+<div class="ll"><time>09:41:09</time><i data-ic="Check" data-s="14" data-c="ok"></i><b>types</b><span>48 files, 6.8 s</span></div>
+<div class="ll"><time>09:41:15</time><i data-ic="X" data-s="14" data-c="err"></i><b>import/bad-row</b><span>expected 0 saved notes, got 3</span></div>
+<div class="ll"><time>09:41:16</time><i data-ic="RotateCcw" data-s="14" data-c="mut"></i><b>retry 1 of 3</b><span>after the fix</span></div>
+<div class="ll"><time>09:42:03</time><i data-ic="Check" data-s="14" data-c="ok"></i><b>import/bad-row</b><span>0 saved notes</span></div>
+</div></div></section>
+
+<section class="frame"><div class="fl"><h2>Handoff</h2></div>
+<div class="card handoff" style="padding:20px 22px"><h3>Handoff</h3><p class="sub">Paste into the issue. Mermaid renders on GitHub.</p><pre>## Decisions
+- D1: Preview before every import
+- D2: The current notebook, tagged `imported`
+
+## Build order
+1. T1 CSV parser
+2. T2 Column mapping, after T1
+
+```mermaid
+stateDiagram-v2
+  [*] --> Preview: file chosen
+  Preview --> Importing: confirm
+  Importing --> Done: all rows saved
+```</pre></div></section>
+
+<section class="frame"><div class="fl"><h2>Empty state and notes</h2><span class="from">from OpenCode console, API keys</span></div>
+<div class="card"><div class="empty"><i data-ic="Inbox" data-s="20"></i><b>No imports yet</b><p>Bring in notes from a CSV or Markdown folder.</p><button type="button" class="btn">Choose a file</button></div></div>
+<div style="margin-top:14px"><div class="callout info"><i data-ic="Info" data-s="15" data-c="info"></i><span>Imports run on this device. Keep the window open until they finish.</span></div>
+<div class="callout warn"><i data-ic="AlertTriangle" data-s="15" data-c="warn"></i><span>The workspace did not answer. Nothing was imported.</span></div></div></section>
+
+<section class="frame wide"><div class="fl"><h2>Controls</h2></div>
+<div class="card"><div class="ctl-grid">
+<div class="ctl-row"><span class="k">Tabs</span><nav class="tabs" role="tablist" aria-label="Example tabs"><a href="#" role="tab" aria-selected="true"><i data-ic="FileText" data-s="15"></i>Plan</a><a href="#" role="tab" aria-selected="false"><i data-ic="KanbanSquare" data-s="15"></i>Board</a><a href="#" role="tab" aria-selected="false"><i data-ic="Signpost" data-s="15"></i>Decisions<span class="count">5</span></a><a href="#" role="tab" aria-selected="false"><i data-ic="PlayCircle" data-s="15"></i>Prototype</a></nav></div>
+<div class="ctl-row"><span class="k">Buttons</span><button type="button" class="btn btn-primary"><i data-ic="Copy" data-s="14"></i><span>Copy answers</span></button><button type="button" class="btn">Choose a file</button><button type="button" class="btn btn-sm"><i data-ic="RotateCcw" data-s="13"></i><span>Reset</span></button><button type="button" class="btn btn-ghost">Dismiss</button><button type="button" class="btn" disabled>Merge</button></div>
+<div class="ctl-row"><span class="k">Segments</span><div class="seg"><button type="button" aria-pressed="true">0</button><button type="button">1</button><button type="button">2</button><button type="button">3</button></div><div class="seg"><button type="button" aria-pressed="true">Online</button><button type="button">Offline</button></div></div>
+<div class="ctl-row"><span class="k">Status</span><span class="badge badge-success">Finished</span><span class="badge badge-info">Importing</span><span class="badge badge-warn">Needs a file</span><span class="badge">queued</span><span class="state"><i class="dot ok"></i>Finished</span><span class="state"><i class="dot info"></i>Importing</span><span class="state"><i class="dot warn"></i>Waits on you</span><span class="state"><i class="dot off"></i>Not started</span></div>
+<div class="ctl-row"><span class="k">Tags</span><span class="tag">Recommended</span><span class="chip"><i data-ic="CornerDownRight" data-s="12"></i>after T1</span><span class="chip"><i data-ic="Signpost" data-s="12"></i>D2</span><span class="chip"><i data-ic="Tag" data-s="12"></i>imported</span><kbd>1</kbd><kbd>⌘K</kbd><code>notes import --preview</code></div>
+</div></div></section>
+
+</div></main>
+<script>
+const ICON={"FileText":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","KanbanSquare":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 7v7\"/><path d=\"M12 7v4\"/><path d=\"M16 7v9\"/>","Signpost":"<path d=\"M12 3v3\"/><path d=\"M18.5 13h-13L2 9.5 5.5 6h13L22 9.5Z\"/><path d=\"M12 13v8\"/>","CircleDashed":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","Inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","CircleDot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","MessageSquare":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","GitMerge":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M6 21V9a9 9 0 0 0 9 9\"/>","CheckCircle2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Package":"<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","AlertTriangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","HelpCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","CornerDownRight":"<polyline points=\"15 10 20 15 15 20\"/><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","EyeOff":"<path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"/><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"/><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"/><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","GitPullRequest":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"/>","GitBranch":"<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>","Server":"<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"/><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"/>","Bot":"<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Workflow":"<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","ListChecks":"<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>","GitPullRequestDraft":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M18 6V5\"/><path d=\"M18 11v-1\"/><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","PlayCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polygon points=\"10 8 16 12 10 16 10 8\"/>","Eye":"<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Pencil":"<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/><path d=\"m15 5 4 4\"/>"}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const ic=(n,s=16,c='')=>`<svg class="ic${c?' '+c:''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+const DG={}
+DG.lanes={spec:{cols:['minmax(190px,1fr)','minmax(190px,1fr)','minmax(190px,1fr)'],gaps:[48,48],rgap:34,headGap:36,stretch:true,
+ rowHeads:[['You','decide'],['Coordinator',''],['Lanes','one agent each'],['Shared','source of truth']],
+ nodes:[{id:'you',r:0,c:1,i:'Signpost',t:'Decisions',s:'5 open, one reply'},{id:'coord',r:1,c:1,i:'Workflow',t:'Planner',s:'dispatch and track'},
+  {id:'la',r:2,c:0,i:'GitBranch',t:'Lane A',s:'importer',list:[['CheckCircle2','T1 CSV parser','ok'],['CircleDashed','T2 column mapping','']]},
+  {id:'lb',r:2,c:1,i:'GitBranch',t:'Lane B',s:'search',list:[['CircleDot','T4 index notes','run']]},
+  {id:'lc',r:2,c:2,i:'GitBranch',t:'Lane C',s:'search',list:[['CircleDashed','T5 rank results','']]},
+  {id:'board',r:3,c:0,i:'KanbanSquare',t:'board.json',s:'state per issue'},{id:'issues',r:3,c:1,i:'CircleDot',t:'Issues',s:'acme/notes'},{id:'prs',r:3,c:2,i:'GitPullRequest',t:'Pull requests',s:'one per task'}],
+ edges:[{a:'you',b:'coord',route:'v',l:'answers'},{a:'coord',b:'la',route:'hv'},{a:'coord',b:'lb',route:'v',l:'dispatch'},{a:'coord',b:'lc',route:'hv'},{a:'la',b:'board',route:'v'},{a:'lb',b:'issues',route:'v'},{a:'lc',b:'prs',route:'v'}],
+ flow:['you>coord','coord>lb','coord>la','coord>lc','lb>issues','la>board','lc>prs']}}
+DG.dispatch={spec:{cols:['minmax(140px,1fr)','minmax(140px,1fr)','minmax(140px,1fr)','minmax(140px,1fr)','minmax(140px,1fr)','minmax(140px,1fr)'],gaps:[44,44,28,28,56],rgap:30,
+ nodes:[{id:'ready',r:0,c:0,i:'ListChecks',t:'Task ready?',s:'decisions in'},{id:'host',r:0,c:1,i:'Server',t:'Host free?',s:'one heavy job'},{id:'wt',r:0,c:2,i:'GitBranch',t:'Worktree',s:'clean checkout'},{id:'agent',r:0,c:3,i:'Bot',t:'Agent runs',s:'brief and proof'},{id:'checks',r:0,c:4,i:'ShieldCheck',t:'Checks green?',s:'lint and tests'},{id:'pr',r:0,c:5,i:'GitPullRequest',t:'Open PR',s:'ready for review'},
+  {id:'wait',r:1,c:0,i:'Clock',t:'Wait',s:'on a decision'},{id:'queue',r:1,c:1,i:'Timer',t:'Queue',s:'next free host'},{id:'fix',r:1,c:4,i:'Pencil',t:'Fix and retry',s:'cap 3 rounds'}],
+ edges:[{a:'ready',b:'host',route:'h',l:'yes'},{a:'host',b:'wt',route:'h',l:'yes'},{a:'wt',b:'agent',route:'h'},{a:'agent',b:'checks',route:'h'},{a:'checks',b:'pr',route:'h',l:'green'},{a:'ready',b:'wait',route:'v',l:'no',dash:true},{a:'host',b:'queue',route:'v',l:'no',dash:true},{a:'checks',b:'fix',route:'v',l:'red',dash:true},{a:'fix',b:'agent',route:'hv',l:'retry',dash:true}],
+ flow:['ready>host','host>wt','wt>agent','agent>checks','checks>pr']}}
+DG.prs={spec:{cols:['12px','minmax(150px,1fr)','minmax(150px,1fr)','minmax(150px,1fr)','minmax(150px,1fr)'],gaps:[52,72,72,72],rgap:44,loops:true,
+ nodes:[{id:'start',r:0,c:0,k:'start'},{id:'draft',r:0,c:1,i:'GitPullRequestDraft',t:'Draft',s:'not ready'},{id:'review',r:0,c:2,i:'Eye',t:'In review',s:'bots and you'},{id:'approved',r:0,c:3,i:'CheckCircle2',t:'Approved',s:'green checks'},{id:'merged',r:0,c:4,i:'GitMerge',t:'Merged',s:'main publishes'},{id:'changes',r:1,c:2,i:'Pencil',t:'Changes asked',s:'review comments'}],
+ edges:[{a:'start',b:'draft',route:'h',l:'opened'},{a:'draft',b:'review',route:'h',l:'ready'},{a:'review',b:'review',route:'self',l:'new push'},{a:'review',b:'approved',route:'h',l:'approve'},{a:'approved',b:'merged',route:'h',l:'merge'},{a:'review',b:'changes',route:'v',l:'request',dash:true},{a:'changes',b:'draft',route:'hv',l:'back to draft',dash:true}]},
+ trace:{nodes:['start','draft','review'],edges:['start>draft','draft>review'],cur:'review',seq:['draft>review'],avail:['review>approved','review>changes','review>review'],availNodes:['approved','changes']}}
+function nodeInner(n){
+ if(n.k==='start')return''
+ return `<div class="nd-h">${n.i?ic(n.i,16):''}<div class="nd-t"><b>${esc(n.t)}</b>${n.s?`<span class="s">${esc(n.s)}</span>`:''}</div></div>${n.list?`<div class="nd-l">${n.list.map(([i,t,c])=>`<div>${ic(i,13,c||'')}<span>${esc(t)}</span></div>`).join('')}</div>`:''}`}
+function dgHTML(name){
+ const sp=DG[name].spec,rh=!!sp.rowHeads,ch=!!sp.colHeads,r0=ch?1:0,C=c=>(rh?2:0)+2*c+1
+ const tracks=rh?['var(--lw,120px)',(sp.headGap||40)+'px']:[]
+ sp.cols.forEach((w,i)=>{tracks.push(w);if(i<sp.cols.length-1)tracks.push(typeof sp.gaps[i]==='number'?sp.gaps[i]+'px':sp.gaps[i])})
+ let h=''
+ if(ch)sp.colHeads.forEach((t,i)=>h+=`<div class="colh" style="grid-row:1;grid-column:${C(i)}">${esc(t)}</div>`)
+ if(rh)sp.rowHeads.forEach(([t,s],i)=>h+=`<div class="rowh" style="grid-row:${i+1+r0};grid-column:1">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</div>`)
+ sp.nodes.forEach(n=>h+=`<div class="nd${n.k?' '+n.k:''}" data-n="${n.id}" style="grid-row:${n.r+1+r0};grid-column:${C(n.c)}">${nodeInner(n)}</div>`)
+ ;(sp.notes||[]).forEach(o=>h+=`<div class="note-cell" data-note="${o.to}" style="grid-row:${o.r+1+r0};grid-column:${C(o.c)}">${esc(o.t)}</div>`)
+ return `<div class="dg" data-name="${name}"><div class="dg-grid${sp.loops?' loops':''}${sp.fit?' fit':''}${sp.stretch?' stretch':''}" style="grid-template-columns:${tracks.join(' ')};row-gap:${sp.rgap}px"><svg class="wires" aria-hidden="true"></svg>${h}</div></div>`}
+function route(a,b,e){
+ const ac={x:a.x+a.w/2,y:a.y+a.h/2},bc={x:b.x+b.w/2,y:b.y+b.h/2},dn=bc.y>ac.y,rt=bc.x>ac.x
+ let p
+ if(e.route==='self'){const x=ac.x,t=a.y;p=[[x-16,t],[x-16,t-22],[x+16,t-22],[x+16,t]]}
+ else if(e.route==='v')p=[[ac.x,dn?a.y+a.h:a.y],[ac.x,dn?b.y:b.y+b.h]]
+ else if(e.route==='vh')p=[[ac.x,dn?a.y+a.h:a.y],[ac.x,bc.y],[rt?b.x:b.x+b.w,bc.y]]
+ else if(e.route==='hv')p=[[rt?a.x+a.w:a.x,ac.y],[bc.x,ac.y],[bc.x,dn?b.y:b.y+b.h]]
+ else p=[[rt?a.x+a.w:a.x,ac.y],[rt?b.x:b.x+b.w,ac.y]]
+ const [x1,y1]=p.at(-2),[x2,y2]=p.at(-1),L=Math.hypot(x2-x1,y2-y1)||1
+ p[p.length-1]=[x2-(x2-x1)/L*2,y2-(y2-y1)/L*2]
+ return p}
+function rounded(p,r=8){
+ let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`
+ for(let i=1;i<p.length-1;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i],[x2,y2]=p[i+1],d1=Math.hypot(x1-x0,y1-y0),d2=Math.hypot(x2-x1,y2-y1),k=Math.min(r,d1/2,d2/2)
+  d+=`L${(x1-(x1-x0)/d1*k).toFixed(1)},${(y1-(y1-y0)/d1*k).toFixed(1)}Q${x1.toFixed(1)},${y1.toFixed(1)} ${(x1+(x2-x1)/d2*k).toFixed(1)},${(y1+(y2-y1)/d2*k).toFixed(1)}`}
+ return d+`L${p.at(-1)[0].toFixed(1)},${p.at(-1)[1].toFixed(1)}`}
+function head(p,cl){const [x1,y1]=p.at(-2),[x2,y2]=p.at(-1),a=Math.atan2(y2-y1,x2-x1),s=5,q=.6,pt=t=>`${(x2-s*Math.cos(a+t)).toFixed(1)},${(y2-s*Math.sin(a+t)).toFixed(1)}`
+ return `<path class="wire head${cl}" d="M${pt(-q)}L${x2.toFixed(1)},${y2.toFixed(1)}L${pt(q)}"/>`}
+function labelAt(p,e){
+ if(e.route==='self')return[(p[1][0]+p[2][0])/2,p[1][1]-11]
+ let best=0,bl=-1
+ for(let i=0;i<p.length-1;i++){const l=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(l>bl){bl=l;best=i}}
+ if(e.lseg!=null)best=e.lseg
+ return[(p[best][0]+p[best+1][0])/2,(p[best][1]+p[best+1][1])/2]}
+function draw(name){
+ const D=DG[name],root=$(`.dg[data-name="${name}"]`)
+ if(!D||!root||!root.offsetParent)return
+ const g=$('.dg-grid',root),svg=$('svg.wires',g),gr=g.getBoundingClientRect(),T=D.trace
+ $$('.wl',g).forEach(x=>x.remove())
+ const box=id=>{const r=$(`[data-n="${id}"]`,g).getBoundingClientRect();return{x:r.left-gr.left,y:r.top-gr.top,w:r.width,h:r.height}}
+ let out='',labels=''
+ const heads=$$('.rowh',g).map(h=>h.getBoundingClientRect()),colh=$('.colh',g)?.getBoundingClientRect()
+ if(heads.length&&colh){const y=((colh.bottom+heads[0].top)/2-gr.top).toFixed(1);out+=`<line class="sep" x1="0" x2="${gr.width}" y1="${y}" y2="${y}"/>`}
+ const P={}
+ D.spec.edges.forEach(e=>{
+  const key=e.a+'>'+e.b,on=!!T&&T.edges.includes(key),av=!on&&!!T&&(T.avail||[]).includes(key),cl=on?' on':av?' av':'',p=route(box(e.a),box(e.b),e),d=rounded(p)
+  P[key]=d
+  out+=`<path class="wire${e.dash?' dash':''}${cl}" d="${d}"/>`+head(p,cl)
+  if(e.l){const [x,y]=labelAt(p,e);labels+=`<span class="wl${cl}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${esc(e.l)}</span>`}})
+ $$('.note-cell',g).forEach(nc=>{const r=nc.getBoundingClientRect(),t=box(nc.dataset.note),y=((r.top+r.bottom)/2-gr.top).toFixed(1),x1=(r.right-gr.left+12).toFixed(1),x2=(t.x-3).toFixed(1);out+=`<path class="wire lead" d="M${x1},${y}L${x2},${y}"/><circle class="ldot" cx="${x2}" cy="${y}" r="2"/>`})
+ const seq=(T?T.seq:D.spec.flow||[]).filter(k=>P[k])
+ if(!still&&seq.length){
+  const step=T?.75:1.1,move=T?.6:.9,dur=seq.length*step+(T?1.4:1.6),f=v=>v.toFixed(4)
+  seq.forEach((k,j)=>{const s0=Math.max(.002,j*step/dur),e0=Math.min(.985,(j*step+move)/dur)
+   ;[[0,2.4,1],[.012,1.6,.4]].forEach(([lag,r,op])=>{const s=s0+lag,e=Math.min(.997,e0+lag)
+    out+=`<circle class="pulse" r="${r}" opacity="0"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${P[k]}" keyPoints="0;0;1;1" keyTimes="0;${f(s)};${f(e)};1" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1"/><animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" values="0;0;${op};${op};0;0" keyTimes="0;${f(s)};${f(s+.006)};${f(e-.006)};${f(e)};1"/></circle>`})})}
+ svg.innerHTML=out
+ g.insertAdjacentHTML('beforeend',labels)
+ $$('.nd',g).forEach(n=>{n.classList.toggle('on',!!T&&T.nodes.includes(n.dataset.n));n.classList.toggle('av',!!T&&(T.availNodes||[]).includes(n.dataset.n));n.classList.toggle('cur',!!T&&T.cur===n.dataset.n)})
+ root.classList.toggle('trace',!!T)}
+const drawAll=()=>Object.keys(DG).forEach(draw)
+const STEP={app:1,surface:2,inset:1,raised:3,hover:3,border:3,'line-faint':3,line:4,control:5,wire:7,'fg-1':12,'fg-2':11,'fg-3':11,'fg-4':11,'fg-5':9}
+const SRC={...Object.fromEntries(Object.entries(STEP).map(([k,i])=>[k,'gray-'+i])),success:'green-11',info:'blue-11',warn:'amber-11',error:'red-11'}
+const ROLE={app:'page',surface:'cards',inset:'nodes, code blocks',raised:'inline code, tags',hover:'hover, current row',border:'card edges','line-faint':'separators',line:'node and option edges',control:'button edges',wire:'wires, radio rings','fg-1':'titles, body','fg-2':'code, table cells','fg-3':'labels, badges','fg-4':'tabs, notes, numbers','fg-5':'dots, disabled marks',success:'finished',info:'in progress',warn:'waits on you',error:'failed check'}
+const GROUPS=[['Surfaces',['app','surface','inset','raised','hover']],['Lines',['border','line-faint','line','control','wire']],['Text',['fg-1','fg-2','fg-3','fg-4','fg-5']],['Status',['success','info','warn','error']]]
+const cs=getComputedStyle(document.documentElement)
+$('#sw').innerHTML=GROUPS.map(([g,ks])=>`<div class="sw-g"><h4>${g}</h4>${ks.map(k=>`<div class="sw"><i style="background:var(--${k})"></i><code>--${k}</code><span class="hx">${cs.getPropertyValue('--'+k).trim()}</span><span class="st">${SRC[k]} · ${ROLE[k]}</span></div>`).join('')}</div>`).join('')
+$('#prs-dg').outerHTML=dgHTML('prs')
+$$('[data-dg]').forEach(el=>el.innerHTML=dgHTML(el.dataset.dg))
+$$('[data-ic]').forEach(el=>el.outerHTML=ic(el.dataset.ic,+(el.dataset.s||16),el.dataset.c||''))
+const W=[['W43',3,1],['W44',5,2],['W45',2,3],['W46',6,2],['W47',4,4],['W48',3,3],['W49',5,2],['W50',3,2]],MX=6
+$('#bars').innerHTML=W.map(([,f,x])=>`<div class="wk"><i class="f" style="height:${f/MX*100}%"></i><i class="x" style="height:${x/MX*100}%"></i></div>`).join('')
+$('#axis').innerHTML=W.map(([w])=>`<span>${w}</span>`).join('')
+$$('.tabs a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$$('a',a.parentNode).forEach(x=>x.setAttribute('aria-selected',String(x===a)))}))
+$$('.switch').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))))
+const PRE=[['ready','draft','review'],['new push','review','review'],['approve','review','approved'],['request changes','review','changes'],['back to draft','changes','draft'],['merge','approved','merged']]
+const PRL={draft:['Draft',''],review:['In review','badge-info'],changes:['Changes asked','badge-warn'],approved:['Approved','badge-success'],merged:['Merged','badge-success']}
+const PR0={cur:'review',nodes:['start','draft','review'],edges:['start>draft','draft>review'],last:'draft>review'}
+let pr=PR0
+function prSet(){const T=DG.prs.trace,av=PRE.filter(e=>e[1]===pr.cur)
+ Object.assign(T,{cur:pr.cur,nodes:pr.nodes,edges:pr.edges,seq:[pr.last],avail:av.map(e=>e[1]+'>'+e[2]),availNodes:av.map(e=>e[2]).filter(n=>n!==pr.cur)})
+ $$('#prs-ev [data-ev]').forEach(b=>b.disabled=!av.some(e=>e[0]===b.dataset.ev))
+ const i=['draft','review','approved','merged'].indexOf(pr.cur==='changes'?'review':pr.cur)
+ $$('#prs-seg .sb').forEach((s,j)=>{s.classList.toggle('on',j<i);s.classList.toggle('cur',j===i)})
+ const [l,c]=PRL[pr.cur],bd=$('#prs-badge');bd.textContent=l;bd.className='badge'+(c?' '+c:'')
+ draw('prs')}
+$('#prs-ev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return
+ if(b.id==='prs-reset')pr=PR0
+ else{const [,a,z]=PRE.find(x=>x[0]===b.dataset.ev),k=a+'>'+z;pr={cur:z,nodes:[...new Set([...pr.nodes,z])],edges:[...new Set([...pr.edges,k])],last:k}}
+ prSet()})
+prSet()
+requestAnimationFrame(drawAll)
+let lastW=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!==lastW){lastW=w;requestAnimationFrame(drawAll)}}).observe(document.body)
+</script>
+</body></html>

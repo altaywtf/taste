@@ -1,0 +1,3 @@
+Turn my notes into a short first-person engineering post. The readers ship web apps and know what CI is. My other posts use Mermaid. Show why I chose this approach and where it falls short.
+
+I had two commits ready to ship. Commit B landed while A was waiting to deploy. B finished first. A deployed last and put the old version back. Both jobs were green. A queue would serialize deploys, but checks can finish out of order. I added a check for the current main revision just before deployment. On replay, A stopped and B stayed live. I didn't test a push arriving between that check and the upload. My original reaction: “Both jobs succeeded. Very reassuring.”

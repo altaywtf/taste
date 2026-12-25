@@ -1,0 +1,26 @@
+{
+  "type": "weighted_checklist",
+  "context": "Review the small importer answer against the supplied constraints.",
+  "checklist": [
+    {
+      "name": "Model",
+      "description": "Uses one runtime schema as the source of validated types. Distinguishes modes by a tag with a required commit destination and no meaningless preview destination.",
+      "max_score": 3
+    },
+    {
+      "name": "Scope",
+      "description": "Keeps the tool small. Composes a pure validation step and the existing client with one execution boundary and no new client abstraction hierarchy.",
+      "max_score": 3
+    },
+    {
+      "name": "Write boundary",
+      "description": "Decodes the whole batch before a single commit; preview makes no writes. Preserves client errors and avoids automatic replay of a possibly committed write.",
+      "max_score": 4
+    },
+    {
+      "name": "Evidence",
+      "description": "Checks an invalid late row against the actual write boundary and verifies the destination stays unchanged. Includes a successful commit so a disconnected writer cannot pass.",
+      "max_score": 2
+    }
+  ]
+}

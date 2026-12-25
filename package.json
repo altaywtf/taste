@@ -1,0 +1,14 @@
+{
+  "name": "@altaywtf/taste",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "plugin:check": "plugincheck",
+    "verify": "pnpm run plugin:check && node --test \"*.test.mjs\""
+  },
+  "devDependencies": {
+    "@uinaf/agent-plugin-stuff": "2.3.0",
+    "playwright-core": "1.64.1"
+  }
+}

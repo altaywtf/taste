@@ -1,0 +1,16 @@
+{
+  "name": "taste",
+  "description": "My preferences for how coding agents build software, design interfaces and write. Four on-demand skills and a small shared rule.",
+  "owner": {
+    "name": "altaywtf",
+    "url": "https://github.com/altaywtf"
+  },
+  "plugins": [
+    {
+      "name": "taste",
+      "source": "./",
+      "description": "My preferences for how coding agents build software, design interfaces and write. Four on-demand skills and a small shared rule.",
+      "category": "workflow"
+    }
+  ]
+}

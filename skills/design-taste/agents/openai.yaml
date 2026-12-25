@@ -1,0 +1,7 @@
+interface:
+  display_name: "design-taste"
+  short_description: "Apply personal product and interface preferences"
+  default_prompt: "Use $design-taste to evaluate the task, interaction and visual hierarchy."
+
+policy:
+  allow_implicit_invocation: true

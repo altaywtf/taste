@@ -1,0 +1,7 @@
+interface:
+  display_name: "engineering-taste"
+  short_description: "Apply personal engineering and systems preferences"
+  default_prompt: "Use $engineering-taste to evaluate the design and choose evidence for the riskiest behavior."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,11 @@
+{
+  "name": "taste",
+  "description": "My preferences for how coding agents build software, design interfaces and write. Four on-demand skills and a small shared rule.",
+  "author": {
+    "name": "altaywtf",
+    "url": "https://github.com/altaywtf"
+  },
+  "homepage": "https://github.com/altaywtf/taste",
+  "license": "MIT",
+  "displayName": "taste"
+}

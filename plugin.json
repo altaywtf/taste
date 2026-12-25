@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "taste",
+  "description": "My preferences for how coding agents build software, design interfaces and write. Four on-demand skills and a small shared rule.",
+  "author": {
+    "name": "altaywtf",
+    "url": "https://github.com/altaywtf"
+  },
+  "homepage": "https://github.com/altaywtf/taste",
+  "license": "MIT",
+  "repository": "https://github.com/altaywtf/taste",
+  "keywords": [
+    "taste",
+    "engineering",
+    "design",
+    "writing"
+  ]
+}

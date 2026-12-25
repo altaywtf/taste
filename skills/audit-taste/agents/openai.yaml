@@ -1,0 +1,7 @@
+interface:
+  display_name: "audit-taste"
+  short_description: "Review an artifact against personal taste"
+  default_prompt: "Use $audit-taste to review this work and prioritize evidence-backed findings."
+
+policy:
+  allow_implicit_invocation: false
