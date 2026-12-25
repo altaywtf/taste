@@ -11,7 +11,8 @@
 ## Working with me
 
 - Show me the exact text and destination before sending a message to a person as me. Send only after I approve both. Get fresh approval for changes or follow-ups.
-- For design, copy, rules and prompts: propose options, I pick, you apply.
+- When I ask you to change one specific text, such as an error message, edit it directly.
+- For new designs, rules, prompts and larger copy: propose options, I pick, you apply.
 
 ## Commits and reviews
 
