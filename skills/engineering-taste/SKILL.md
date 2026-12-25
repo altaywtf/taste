@@ -12,6 +12,7 @@ Apply these preferences to the requested work. Respect the repository's contract
 
 - Name the domain concepts and the decisions they own. A concept deserves a type with one consumer. Two similar loops can stay separate if they change for different reasons.
 - Choose representations that rule out lies. A request is idle, loading, failed with a reason, or ready with data. Replace the whole value on transition. If stale data during refresh is useful, model that state explicitly.
+- Where data enters, one runtime schema decides what is valid and the type comes from it. A type written beside the validator drifts.
 - Compose small functions behind an interface that hides real complexity. Keep policy pure and isolate I/O. A caller should speak the language of the problem.
 - Make variation data. Define profiles, targets and infrastructure once, then derive behavior and checks. Use conventions for predictable values. Keep the interpreter small: if configuration needs its own loops and functions, compose in the host language.
 - Declare the credentials a program needs. Let the caller choose how to supply them. A contributor with the required environment variables should be able to run the app and its checks without your secret manager or a local `.env` file.

@@ -1,6 +1,6 @@
 # The lab
 
-A lab runs the product we ship on one machine, breaks it on purpose and shows what happened. It carries verification harnesses, described here, and benchmark harnesses, described in [the bench](bench.md). Both weigh the same. The first epic of a new project delivers the lab with one harness of each kind. Recovery tests written before the lab exists get written twice.
+A lab runs the product we ship on one machine, breaks it on purpose and shows what happened. It carries verification harnesses, described here, and benchmark harnesses, described in [the bench](bench.md). Both weigh the same. The first epic of a new project delivers only the lab: a process that starts, the fakes and one harness of each kind. Every feature waits until that epic closes. Recovery tests written before the lab exists get written twice.
 
 Skip it for a script, a throwaway prototype or a small tool that a few ordinary tests cover. Start one when the product keeps user data, talks to services that fail, or gets changed by several people or agents.
 
@@ -18,6 +18,15 @@ A product usually needs several. Add one when a risk is out of reach for the oth
 | A model gives a worse answer | Fixed scenarios with saved trials |
 
 They share the lab's fakes, seeds and start command. Start one table in the plan that maps each kind of change to the harness that proves it, and move it to the agent guide with the first harness. Then nobody runs all of them or guesses.
+
+## What the plan states
+
+- The lab is the first milestone on its own, and the features that wait for it.
+- Each harness, with the risk that only it covers.
+- The table of changes and harnesses, filled in.
+- Each promise, with the bug to plant, the check that must catch it, and a CI run that fails when the bug survives.
+- The one command that replays a saved failure.
+- The limits table, filled in with what is replaced and what stays untested, such as a power loss. Each replaced edge has its live check.
 
 ## Start it
 

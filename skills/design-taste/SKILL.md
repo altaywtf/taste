@@ -12,7 +12,7 @@ A new screen or a "make this better" request takes every step. A named fix, such
 **The first message** already helps, even when you can't open the screen. From the description, give:
 
 1. the job, marked as your assumption
-2. two or three structures that differ in kind, and what each gives up
+2. two or three structures that differ in kind, one line each, with what each gives up; today's layout on another screen size is not one of them
 3. what a phone leads with, and what it drops or moves
 4. how empty, loading, stale, failed and paused look, with red only for something broken
 5. your recommendation, then the one question that could change it
