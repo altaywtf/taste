@@ -9,11 +9,21 @@ The host product's design system and conventions win. These preferences fill the
 
 A new screen or a "make this better" request takes every step. A named fix, such as one size or one label, is made directly, then goes to [Check](#5-check). For a review, use [the critique guide](references/critique.md) and stop at findings. For a diagram, use [the diagram guide](references/diagrams.md).
 
+**The first message** already helps, even when you can't open the screen. From the description, give:
+
+1. the job, marked as your assumption
+2. two or three structures that differ in kind, and what each gives up
+3. what a phone leads with, and what it drops or moves
+4. how empty, loading, stale, failed and paused look, with red only for something broken
+5. your recommendation, then the one question that could change it
+
+Ask for screenshots beside this, never instead of it.
+
 ## 1. Job
 
 Write one sentence: who opens this screen, and what they need to know or finish. Try removing a step, a setting or the whole screen before designing it. Protect what people already come for. Prefer an operation in a tool they already use over a new screen. Keep an optional feature quiet and show it at the point of use.
 
-If the sentence is a guess and the answer would change the layout, ask that one question before drawing.
+If the sentence is a guess and the answer would change the layout, ask that one question before drawing finished screens.
 
 **Done when** the sentence is confirmed by the user, or by evidence you can name.
 
