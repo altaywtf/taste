@@ -1,6 +1,6 @@
 ---
 name: design-taste
-description: "Design, restyle or critique UI: pages, dashboards, mobile layouts, product flows and diagrams, using the author’s preferences."
+description: "Design, restyle or critique a screen, flow or diagram using the author’s preferences. Use when the layout, structure or look is open. Skip when the change is already specified or only touches UI code."
 ---
 
 # Design taste

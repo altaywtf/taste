@@ -1,6 +1,6 @@
 ---
 name: engineering-taste
-description: "Build or review code, architecture, infrastructure, test labs, benchmarks and repository setup using the author’s engineering preferences."
+description: "Build or review code, module interfaces, architecture, infrastructure, test labs, benchmarks and repository setup using the author’s engineering preferences."
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ Apply these preferences to the requested work. Respect the repository's contract
 - Make variation data. Define profiles, targets and infrastructure once, then derive behavior and checks. Use conventions for predictable values. Keep the interpreter small: if configuration needs its own loops and functions, compose in the host language.
 - Declare the credentials a program needs. Let the caller choose how to supply them. A contributor with the required environment variables should be able to run the app and its checks without your secret manager or a local `.env` file.
 - Use the stack the organization supports. In an existing system, honor its stack and scope migrations separately. Where the choice is open, consider Effect for new TypeScript.
+- To design or reshape a module's interface, or make code testable, read [Modules and interfaces](references/modules.md).
 - For TypeScript APIs or any language's cancellation, resource ownership, racing states or crash recovery, read [Effect and lifetimes](references/effect.md).
 
 ## Decide with evidence
