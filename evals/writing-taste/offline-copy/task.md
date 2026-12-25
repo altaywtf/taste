@@ -1,1 +1,0 @@
-A notes app failed to upload a draft. A local save succeeded. We don’t know why upload failed. Users can retry now. Write the inline message and button label, then one short status update for the support team. Nobody needs to do anything on the team. Return only the copy.
