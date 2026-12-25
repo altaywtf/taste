@@ -8,7 +8,7 @@
     "verify": "pnpm run plugin:check && node --test \"*.test.mjs\""
   },
   "devDependencies": {
-    "@uinaf/agent-plugin-stuff": "2.3.0",
+    "@uinaf/agent-plugin-stuff": "5.0.0",
     "playwright-core": "1.64.1"
   }
 }

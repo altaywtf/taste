@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@uinaf/agent-plugin-stuff@5.0.0'
